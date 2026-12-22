@@ -30,6 +30,8 @@ User: "/ReviewPR 42 — this is a database migration"
 User: "/ReviewPR 88" on a GitLab remote where glab drafts fail
 -> Completes analysis
 -> Cannot stage draft notes
--> Lays out every comment in chat (filename, line, ±2 context, body, separators)
+-> Lays out numbered comments in chat (filename, line, actionable tag,
+   why-actionable when yes, ±2 context, body, separators)
+-> Skips positive / praise comments in the chat list
 -> Does NOT publish notes via MCP as a workaround
 ```
