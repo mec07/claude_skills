@@ -39,18 +39,12 @@ Never infer from "which model am I?": routers (Cursor Auto, Copilot Auto) hide t
 | lowercase `task` with `list_agents` / `read_agent` / `write_agent` | GitHub Copilot CLI |
 | `runSubagent` taking `"Model Name (Vendor)"` | GitHub Copilot in VS Code |
 
-### Tiebreaker: environment variable names (never print values)
+### Tiebreaker: `~/.claude/skills/ModelRouting/Tools/harness`
 
-```sh
-env | cut -d= -f1 | grep -E '^(COPILOT_CLI|COPILOT_AGENT|CURSOR_AGENT|CURSOR_SANDBOX|CURSOR_CONVERSATION_ID|GROK_SESSION_ID|CODEX_THREAD_ID|CODEX_CI|CODEX_SANDBOX|CLAUDE_CODE_CHILD_SESSION|CLAUDECODE|OPENCODE|GEMINI_CLI|PI_CODING_AGENT)$'
-```
-
-First match wins. Order matters: Copilot CLI also sets `CLAUDE_PLUGIN_ROOT`, and IDE terminals can inherit `CLAUDECODE`.
-1. `COPILOT_CLI` / `COPILOT_AGENT` → GitHub Copilot CLI
-2. `CURSOR_AGENT` / `CURSOR_SANDBOX` / `CURSOR_CONVERSATION_ID` / `GROK_SESSION_ID` → Cursor / Grok Build
-3. `CODEX_THREAD_ID` / `CODEX_CI` / `CODEX_SANDBOX` → OpenAI Codex
-4. `CLAUDE_CODE_CHILD_SESSION` (strongest; absent in human IDE shells) / `CLAUDECODE` → Claude Code
-5. `OPENCODE` / `GEMINI_CLI` / `PI_CODING_AGENT` → multi-provider CLI; pick from the dispatch tool's listed models in the session's provider family.
+Run it when no row above matches, or to confirm one. Prints JSON: `harness` (`cursor`, `copilot-cli`, `codex`, `claude-code`, `opencode`, `gemini-cli`, `pi`, `unknown`), `evidence` (marker names), `ambiguous` (other harnesses' markers also present).
+- Markers can be inherited from an outer harness or IDE terminal. On conflict with the tool signature, trust the signature: it is the dispatch tool you can actually call.
+- `opencode`, `gemini-cli`, `pi`: multi-provider. Pick from the dispatch tool's listed models in the session's provider family.
+- `unknown` or no shell/`bun`: use the signature table alone; if still unmatched, use only models the dispatch tool lists and prefer its cheapest family per tier.
 
 ## Step 3: Map tier to model
 

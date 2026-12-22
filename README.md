@@ -27,6 +27,7 @@ Some skills include standalone tools that can be called from workflows or direct
 |------|-------|----------|-------------|
 | `sleep` | Sleep | Bash + TypeScript (Bun) | Sleep for a duration, output follow-up text to stdout. |
 | `Jira.ts` | JIRA | TypeScript (Bun) | Issue linking CLI (fallback — pending Atlassian MCP support). |
+| `harness` | ModelRouting | Bash + TypeScript (Bun) | Prints which coding-agent harness launched the process (Cursor, Copilot CLI, Codex, Claude Code, …) as JSON, from environment variable names only. |
 
 ## Installation
 
