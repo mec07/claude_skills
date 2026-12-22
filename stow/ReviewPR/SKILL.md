@@ -35,7 +35,7 @@ Stages **pending inline comments** on the PR/MR diff; the user submits/publishes
 |-------|-------------------|------------------|
 | **GitHub** | `PENDING` review via `gh api` (omit `event`) | GitHub PR UI — edit, then submit |
 | **GitLab** | Draft Notes via `glab mr note draft create` (or Draft Notes REST via `glab api`) | GitLab MR UI — edit, then publish |
-| **Drafts unavailable** | Structured chat layout | [Reference/ConversationFallback.md](Reference/ConversationFallback.md) |
+| **Drafts unavailable** | Numbered in-chat comments (actionable tags; no praise) | [Reference/ConversationFallback.md](Reference/ConversationFallback.md) |
 
 GitLab **does** support pending reviews (Draft Notes). Official GitLab MCP review tools currently **publish** notes — never use them as a substitute for drafts. See [Reference/HostAndAuth.md](Reference/HostAndAuth.md).
 

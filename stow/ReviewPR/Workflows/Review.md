@@ -130,7 +130,7 @@ Take every raw finding from Phase 1 and translate it into ReviewPR's output form
 | 🔴 Critical | 90-100 | Becomes an inline comment |
 | 🟠 Significant | 80-89 | Becomes an inline comment |
 | 🟡 Worth Noting | 60-79 | Dropped — below the >= 80 threshold |
-| 🟢 What's Good | N/A | Becomes a 👍 inline comment on the relevant line, and/or a brief callout in the **chat** summary (Step 11) — never an overarching forge review body |
+| 🟢 What's Good | N/A | On the forge: optional 👍 inline comment and/or Step 11 "Things I liked" when drafts succeed. In **conversation fallback**: skip entirely (no praise in the numbered chat list) |
 
 **2. Severity emoji → ReviewPR intent emoji.** The CodeReview colour emojis (🔴🟠🟡🟢) must NEVER appear in PR comments. Replace them with the ReviewPR intent emojis from Step 8 (💭 ❓ 🔧 👍 ⛏️ etc.). Choose the intent emoji based on what the comment is doing:
 
@@ -495,7 +495,7 @@ Also write the full review to `/tmp/pr-review-{NUMBER}.md` or `/tmp/mr-review-{I
 
 **DO NOT paste the full review into the conversation** when drafts succeeded — inline comments on the diff are the primary output. The conversation summary is a pointer.
 
-**When using conversation fallback** (Step 12): the chat **is** the primary output — follow ConversationFallback.md exactly (filename, line, ±2 context, comment, horizontal rule + padding).
+**When using conversation fallback** (Step 12): the chat **is** the primary output — follow ConversationFallback.md exactly. Do **not** use the "Things I liked" block above in fallback mode; skip positive feedback there too.
 
 ## Step 12: Handle Errors and Conversation Fallback
 
@@ -505,11 +505,14 @@ Also write the full review to `/tmp/pr-review-{NUMBER}.md` or `/tmp/mr-review-{I
 
 1. Explain in one line why (e.g. "Couldn't open a draft review on GitLab; comments below for you to paste or submit manually.").
 2. Write `/tmp/pr-review-{N}.md` or `/tmp/mr-review-{N}.md` as backup.
-3. Lay out **every** comment in the conversation using the mandatory format in [Reference/ConversationFallback.md](../Reference/ConversationFallback.md):
-   - `filename:` / `line:`
+3. Lay out comments in the conversation using the mandatory format in [Reference/ConversationFallback.md](../Reference/ConversationFallback.md):
+   - Numbered `### {N}.` headings (1, 2, 3…)
+   - `filename:` / `line:` / `actionable: yes|no` (and `why actionable:` when yes)
    - two lines above, comment line marked with `<<< >>>`, two lines below
    - the comment body
    - horizontal rule + padding between comments
+4. **Skip positive feedback** — omit 👍 / "what's good" / praise comments from the chat list entirely.
+5. Only include findings that would have been issue/question/suggestion draft notes.
 
 **Never** "recover" by publishing comments to GitLab/GitHub as a substitute for drafts.
 
