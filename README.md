@@ -101,6 +101,45 @@ Most Jira operations use the Atlassian MCP Server (OAuth 2.1 — no API tokens n
 
 TechDebt additionally needs to know which project, board and epic tech debt belongs in. That is a property of your team's Jira rather than a credential, so it lives in `~/.claude/techdebt/config.json` — the skill asks on first run and writes it for you. See `stow/TechDebt/Reference/Setup.md`.
 
+## Terminal notifications (iTerm2)
+
+Get a desktop notification and sound when an agent finishes, asks a multiple-choice question or needs approval. Clicking the notification jumps to the right tab.
+
+**The iTerm2 settings are the whole trick.** Claude Code and the Cursor CLI already send the notification; iTerm2 silently drops it until you turn on the settings below, and macOS stays silent until you allow the sound. No skill or hook is involved. Set this up once per machine:
+
+**1. iTerm2** — Settings → Profiles → *your profile* → Terminal:
+
+- Tick **Notification Center Alerts**.
+- Click **Filter Alerts…** and tick **Send escape sequence-generated alerts**. This is the one that matters. Without it nothing arrives.
+- Leave **Send notification when idle** off, otherwise you get an alert whenever the terminal goes quiet.
+
+**2. macOS** — System Settings → Notifications → iTerm2:
+
+- Allow notifications, set the style to Banners or Alerts, and turn on **Play sound for notification**. iTerm2 only appears in this list after its first notification, so if it is missing, run the test below once.
+
+**3. Test it** from a plain iTerm2 tab, then switch to another app within 5 seconds:
+
+```sh
+sleep 5; printf '\e]9;iTerm test\a'
+```
+
+If nothing arrives, steps 1 or 2 are wrong. Don't debug the CLI until this works.
+
+**4. The CLI** (only if it is still silent after the test passes):
+
+| CLI | Setting |
+|-----|---------|
+| Claude Code | Sends iTerm2 notifications by default, once step 1 is done. If not, set `"preferredNotifChannel": "auto"` in `~/.claude/settings.json` (versions before 2.1.326: `"iterm2"`). |
+| Cursor CLI (`cursor-agent`) | Add `"notifications": true` to `~/.cursor/cli-config.json`, or enable it with `/config`. |
+
+Notes:
+
+- Both CLIs stay quiet while their iTerm2 window is focused. Switch to another app to test.
+- Inside tmux, add `set -g allow-passthrough on` to `~/.tmux.conf` (tmux 3.3+).
+- macOS plays its default notification sound. To use a custom sound (for example Glass) with Claude Code, add a `Notification` hook that runs `afplay /System/Library/Sounds/Glass.aiff`.
+- Cursor's `AskQuestion` card fires no hook events, so hooks cannot chime for it. The CLI's built-in notification is the only thing that covers it.
+- Setting this up on a new machine: the [dotfiles repo](https://github.com/mec07/dotfiles) sets the CLI side (`cli-config.json`) in `install.sh`, but the iTerm2 and macOS steps above stay manual.
+
 ## Adding a new skill
 
 1. Create `stow/<SkillName>/SKILL.md` with YAML frontmatter (`name`, `description`).
