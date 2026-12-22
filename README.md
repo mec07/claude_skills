@@ -17,7 +17,7 @@ A collection of personal [Claude Code](https://docs.anthropic.com/en/docs/claude
 | **STANDUP** | `/STANDUP` | Morning standup prep. Pulls the last 24h from Clockify, Jira, GitHub, and git log and compiles it into a ready-to-use standup format. |
 | **CodeReview** | `/CodeReview` | Uncle Bob (Robert C. Martin) style opinionated code review. 5 lenses (Architecture, Type Safety, State Management, Testing, Pragmatics), 4 severity tiers, file:line citations, and a priority table. Supports full codebase or single-file review. |
 | **Sensei** | `/sensei [on\|off\|gaps]` | Teaching/mentor mode that guides rather than gives answers. Toggles between doer and guide modes. Uses 5-level adaptive scaffolding (Observer → Full Scaffold), Socratic questioning, the TODO(human) pattern, and spaced retrieval of knowledge gaps. Generates session reports and tracks learning progress. |
-| **ModelRouting** | *(always on)* | Routes subagents to the right model (opus/sonnet/haiku) based on task type. Opus for reasoning, sonnet for code, haiku for mechanical tasks. Advisory with deviation policy. |
+| **ModelRouting** | *(always on)* | Routes subagents to a model tier (fast/standard/deep/frontier) by task type, then maps the tier to the active harness's own models: Grok in Cursor, Claude in Claude Code, OpenAI in Codex, and a per-family table for GitHub Copilot. Frontier is escalation-only. Advisory with deviation policy. |
 
 ## Tools
 
